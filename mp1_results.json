@@ -1,0 +1,562 @@
+[
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j01",
+    "raw_response": "```json\n{\n  \"company\": \"Acme Corp\",\n  \"role\": \"Senior Software Engineer\",\n  \"years_experience_required\": 5\n}\n```",
+    "parsed": {
+      "company": "Acme Corp",
+      "role": "Senior Software Engineer",
+      "years_experience_required": 5
+    },
+    "cost_usd": 3.42e-05,
+    "latency_s": 1.9518966249997902,
+    "input_tokens": 92,
+    "output_tokens": 34
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j02",
+    "raw_response": "```json\n{\n  \"company\": \"Northwind Ltd.\",\n  \"role\": \"Data Analyst\",\n  \"years_experience_required\": 2\n}\n```",
+    "parsed": {
+      "company": "Northwind Ltd.",
+      "role": "Data Analyst",
+      "years_experience_required": 2
+    },
+    "cost_usd": 3.3600000000000004e-05,
+    "latency_s": 1.5511332389996824,
+    "input_tokens": 92,
+    "output_tokens": 33
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j03",
+    "raw_response": "```json\n{\n  \"company\": \"Globex International\",\n  \"role\": \"Product Manager - Growth\",\n  \"years_experience_required\": 4\n}\n```",
+    "parsed": {
+      "company": "Globex International",
+      "role": "Product Manager - Growth",
+      "years_experience_required": 4
+    },
+    "cost_usd": 3.555e-05,
+    "latency_s": 1.4682940110014897,
+    "input_tokens": 97,
+    "output_tokens": 35
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j04",
+    "raw_response": "```json\n{\n  \"company\": \"Initech\",\n  \"role\": \"Lead DevOps Engineer\",\n  \"years_experience_required\": 6\n}\n```",
+    "parsed": {
+      "company": "Initech",
+      "role": "Lead DevOps Engineer",
+      "years_experience_required": 6
+    },
+    "cost_usd": 3.51e-05,
+    "latency_s": 1.568942178000725,
+    "input_tokens": 98,
+    "output_tokens": 34
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j05",
+    "raw_response": "```json\n{\n  \"company\": \"Hooli\",\n  \"role\": \"Junior Frontend Developer\",\n  \"years_experience_required\": 0\n}\n```",
+    "parsed": {
+      "company": "Hooli",
+      "role": "Junior Frontend Developer",
+      "years_experience_required": 0
+    },
+    "cost_usd": 3.4649999999999995e-05,
+    "latency_s": 1.644907213998522,
+    "input_tokens": 95,
+    "output_tokens": 34
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j06",
+    "raw_response": "```json\n{\n  \"company\": \"Pied Piper Inc.\",\n  \"role\": \"Senior ML Engineer\",\n  \"years_experience_required\": 7\n}\n```",
+    "parsed": {
+      "company": "Pied Piper Inc.",
+      "role": "Senior ML Engineer",
+      "years_experience_required": 7
+    },
+    "cost_usd": 3.585e-05,
+    "latency_s": 1.5105056329994113,
+    "input_tokens": 99,
+    "output_tokens": 35
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j07",
+    "raw_response": "```json\n{\n  \"company\": \"Soylent Industries\",\n  \"role\": \"Engineering Manager\",\n  \"years_experience_required\": 3\n}\n```",
+    "parsed": {
+      "company": "Soylent Industries",
+      "role": "Engineering Manager",
+      "years_experience_required": 3
+    },
+    "cost_usd": 3.42e-05,
+    "latency_s": 1.6859460159994342,
+    "input_tokens": 96,
+    "output_tokens": 33
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j08",
+    "raw_response": "```json\n{\n  \"company\": \"Wonka Confectionery Ltd.\",\n  \"role\": \"Senior UX Researcher\",\n  \"years_experience_required\": 5\n}\n```",
+    "parsed": {
+      "company": "Wonka Confectionery Ltd.",
+      "role": "Senior UX Researcher",
+      "years_experience_required": 5
+    },
+    "cost_usd": 3.63e-05,
+    "latency_s": 1.732520393001323,
+    "input_tokens": 90,
+    "output_tokens": 38
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j09",
+    "raw_response": "```json\n{\n  \"company\": \"Stark Industries\",\n  \"role\": \"Cybersecurity Analyst\",\n  \"years_experience_required\": 3\n}\n```",
+    "parsed": {
+      "company": "Stark Industries",
+      "role": "Cybersecurity Analyst",
+      "years_experience_required": 3
+    },
+    "cost_usd": 3.4649999999999995e-05,
+    "latency_s": 1.4458933450005134,
+    "input_tokens": 95,
+    "output_tokens": 34
+  },
+  {
+    "strategy": "zero_shot",
+    "snippet_id": "j10",
+    "raw_response": "```json\n{\n  \"company\": \"Cyberdyne Systems\",\n  \"role\": \"AI/ML Research Scientist\",\n  \"years_experience_required\": null\n}\n```",
+    "parsed": {
+      "company": "Cyberdyne Systems",
+      "role": "AI/ML Research Scientist",
+      "years_experience_required": null
+    },
+    "cost_usd": 3.69e-05,
+    "latency_s": 1.544010428000547,
+    "input_tokens": 102,
+    "output_tokens": 36
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j01",
+    "raw_response": "{\"company\": \"Acme Corp\", \"role\": \"Senior Software Engineer\", \"years_experience_required\": 5}",
+    "parsed": {
+      "company": "Acme Corp",
+      "role": "Senior Software Engineer",
+      "years_experience_required": 5
+    },
+    "cost_usd": 4.395e-05,
+    "latency_s": 1.798367278999649,
+    "input_tokens": 193,
+    "output_tokens": 25
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j02",
+    "raw_response": "{\"company\": \"Northwind Ltd\", \"role\": \"Data Analyst\", \"years_experience_required\": 2}",
+    "parsed": {
+      "company": "Northwind Ltd",
+      "role": "Data Analyst",
+      "years_experience_required": 2
+    },
+    "cost_usd": 4.3349999999999997e-05,
+    "latency_s": 1.6845741269989958,
+    "input_tokens": 193,
+    "output_tokens": 24
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j03",
+    "raw_response": "{\"company\": \"Globex International\", \"role\": \"Product Manager - Growth\", \"years_experience_required\": 4}",
+    "parsed": {
+      "company": "Globex International",
+      "role": "Product Manager - Growth",
+      "years_experience_required": 4
+    },
+    "cost_usd": 4.53e-05,
+    "latency_s": 1.506447019000916,
+    "input_tokens": 198,
+    "output_tokens": 26
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j04",
+    "raw_response": "{\"company\": \"Initech\", \"role\": \"Lead DevOps Engineer\", \"years_experience_required\": 6}",
+    "parsed": {
+      "company": "Initech",
+      "role": "Lead DevOps Engineer",
+      "years_experience_required": 6
+    },
+    "cost_usd": 4.484999999999999e-05,
+    "latency_s": 1.4356303829990793,
+    "input_tokens": 199,
+    "output_tokens": 25
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j05",
+    "raw_response": "{\"company\": \"Hooli\", \"role\": \"Junior Frontend Developer\", \"years_experience_required\": 0}",
+    "parsed": {
+      "company": "Hooli",
+      "role": "Junior Frontend Developer",
+      "years_experience_required": 0
+    },
+    "cost_usd": 4.4399999999999995e-05,
+    "latency_s": 1.571291737998763,
+    "input_tokens": 196,
+    "output_tokens": 25
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j06",
+    "raw_response": "{\"company\": \"Pied Piper Inc.\", \"role\": \"Senior ML Engineer\", \"years_experience_required\": 7}",
+    "parsed": {
+      "company": "Pied Piper Inc.",
+      "role": "Senior ML Engineer",
+      "years_experience_required": 7
+    },
+    "cost_usd": 4.56e-05,
+    "latency_s": 1.5223267969995504,
+    "input_tokens": 200,
+    "output_tokens": 26
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j07",
+    "raw_response": "{\"company\": \"Soylent Industries\", \"role\": \"Engineering Manager\", \"years_experience_required\": 3}",
+    "parsed": {
+      "company": "Soylent Industries",
+      "role": "Engineering Manager",
+      "years_experience_required": 3
+    },
+    "cost_usd": 4.395e-05,
+    "latency_s": 1.6983894639997743,
+    "input_tokens": 197,
+    "output_tokens": 24
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j08",
+    "raw_response": "{\"company\": \"Wonka Confectionery Ltd\", \"role\": \"Senior UX Researcher\", \"years_experience_required\": 5}",
+    "parsed": {
+      "company": "Wonka Confectionery Ltd",
+      "role": "Senior UX Researcher",
+      "years_experience_required": 5
+    },
+    "cost_usd": 4.6049999999999994e-05,
+    "latency_s": 2.037610389999827,
+    "input_tokens": 191,
+    "output_tokens": 29
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j09",
+    "raw_response": "{\"company\": \"Stark Industries\", \"role\": \"Cybersecurity Analyst\", \"years_experience_required\": 3}",
+    "parsed": {
+      "company": "Stark Industries",
+      "role": "Cybersecurity Analyst",
+      "years_experience_required": 3
+    },
+    "cost_usd": 4.4399999999999995e-05,
+    "latency_s": 1.6562453469996399,
+    "input_tokens": 196,
+    "output_tokens": 25
+  },
+  {
+    "strategy": "few_shot",
+    "snippet_id": "j10",
+    "raw_response": "{\"company\": \"Cyberdyne Systems\", \"role\": \"AI/ML Research Scientist\", \"years_experience_required\": null}",
+    "parsed": {
+      "company": "Cyberdyne Systems",
+      "role": "AI/ML Research Scientist",
+      "years_experience_required": null
+    },
+    "cost_usd": 4.6649999999999996e-05,
+    "latency_s": 1.4396976950010867,
+    "input_tokens": 203,
+    "output_tokens": 27
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j01",
+    "raw_response": "{\n  \"company\": \"Acme Corp\",\n  \"role\": \"Senior Software Engineer\",\n  \"years_experience_required\": 5\n}",
+    "parsed": {
+      "company": "Acme Corp",
+      "role": "Senior Software Engineer",
+      "years_experience_required": 5
+    },
+    "cost_usd": 4.6049999999999994e-05,
+    "latency_s": 1.9084788740001386,
+    "input_tokens": 187,
+    "output_tokens": 30
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j02",
+    "raw_response": "{\n  \"company\": \"Northwind Ltd.\",\n  \"role\": \"Data Analyst\",\n  \"years_experience_required\": 2\n}",
+    "parsed": {
+      "company": "Northwind Ltd.",
+      "role": "Data Analyst",
+      "years_experience_required": 2
+    },
+    "cost_usd": 4.5449999999999993e-05,
+    "latency_s": 1.8782754429994384,
+    "input_tokens": 187,
+    "output_tokens": 29
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j03",
+    "raw_response": "{\n  \"company\": \"Globex International\",\n  \"role\": \"Product Manager - Growth\",\n  \"years_experience_required\": 4\n}",
+    "parsed": {
+      "company": "Globex International",
+      "role": "Product Manager - Growth",
+      "years_experience_required": 4
+    },
+    "cost_usd": 4.74e-05,
+    "latency_s": 1.5996699650004302,
+    "input_tokens": 192,
+    "output_tokens": 31
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j04",
+    "raw_response": "{\n  \"company\": \"Initech\",\n  \"role\": \"Lead DevOps Engineer\",\n  \"years_experience_required\": 6\n}",
+    "parsed": {
+      "company": "Initech",
+      "role": "Lead DevOps Engineer",
+      "years_experience_required": 6
+    },
+    "cost_usd": 4.695e-05,
+    "latency_s": 1.9288172169999598,
+    "input_tokens": 193,
+    "output_tokens": 30
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j05",
+    "raw_response": "{\n  \"company\": \"Hooli\",\n  \"role\": \"Junior Frontend Developer\",\n  \"years_experience_required\": null\n}",
+    "parsed": {
+      "company": "Hooli",
+      "role": "Junior Frontend Developer",
+      "years_experience_required": null
+    },
+    "cost_usd": 4.59e-05,
+    "latency_s": 2.0184542139995756,
+    "input_tokens": 190,
+    "output_tokens": 29
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j06",
+    "raw_response": "{\n  \"company\": \"Pied Piper Inc.\",\n  \"role\": \"Senior ML Engineer\",\n  \"years_experience_required\": 7\n}",
+    "parsed": {
+      "company": "Pied Piper Inc.",
+      "role": "Senior ML Engineer",
+      "years_experience_required": 7
+    },
+    "cost_usd": 4.7699999999999994e-05,
+    "latency_s": 3.5870361199995386,
+    "input_tokens": 194,
+    "output_tokens": 31
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j07",
+    "raw_response": "{\n  \"company\": \"Soylent Industries\",\n  \"role\": \"Engineering Manager\",\n  \"years_experience_required\": 3\n}",
+    "parsed": {
+      "company": "Soylent Industries",
+      "role": "Engineering Manager",
+      "years_experience_required": 3
+    },
+    "cost_usd": 4.6049999999999994e-05,
+    "latency_s": 3.4812121920003847,
+    "input_tokens": 191,
+    "output_tokens": 29
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j08",
+    "raw_response": "{\n  \"company\": \"Wonka Confectionery Ltd.\",\n  \"role\": \"Senior UX Researcher\",\n  \"years_experience_required\": 5\n}",
+    "parsed": {
+      "company": "Wonka Confectionery Ltd.",
+      "role": "Senior UX Researcher",
+      "years_experience_required": 5
+    },
+    "cost_usd": 4.815e-05,
+    "latency_s": 1.7171193459998904,
+    "input_tokens": 185,
+    "output_tokens": 34
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j09",
+    "raw_response": "{\n  \"company\": \"Stark Industries\",\n  \"role\": \"Cybersecurity Analyst\",\n  \"years_experience_required\": 3\n}",
+    "parsed": {
+      "company": "Stark Industries",
+      "role": "Cybersecurity Analyst",
+      "years_experience_required": 3
+    },
+    "cost_usd": 4.65e-05,
+    "latency_s": 1.7192232910001621,
+    "input_tokens": 190,
+    "output_tokens": 30
+  },
+  {
+    "strategy": "structured",
+    "snippet_id": "j10",
+    "raw_response": "{\n  \"company\": \"Cyberdyne Systems\",\n  \"role\": \"AI/ML Research Scientist\",\n  \"years_experience_required\": null\n}",
+    "parsed": {
+      "company": "Cyberdyne Systems",
+      "role": "AI/ML Research Scientist",
+      "years_experience_required": null
+    },
+    "cost_usd": 4.875e-05,
+    "latency_s": 1.578197573999205,
+    "input_tokens": 197,
+    "output_tokens": 32
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j01",
+    "raw_response": "{\n  \"company\": \"Acme Corp\",\n  \"role\": \"Senior Software Engineer\",\n  \"years_experience_required\": \"5+\"\n}",
+    "parsed": {
+      "company": "Acme Corp",
+      "role": "Senior Software Engineer",
+      "years_experience_required": "5+"
+    },
+    "cost_usd": 4.455e-05,
+    "latency_s": 1.8901520809995418,
+    "input_tokens": 173,
+    "output_tokens": 31
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j02",
+    "raw_response": "{\n  \"company\": \"Northwind Ltd.\",\n  \"role\": \"Data Analyst\",\n  \"years_experience_required\": 2\n}",
+    "parsed": {
+      "company": "Northwind Ltd.",
+      "role": "Data Analyst",
+      "years_experience_required": 2
+    },
+    "cost_usd": 4.3349999999999997e-05,
+    "latency_s": 1.6599911329994939,
+    "input_tokens": 173,
+    "output_tokens": 29
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j03",
+    "raw_response": "{\n  \"company\": \"Globex International\",\n  \"role\": \"Product Manager - Growth\",\n  \"years_experience_required\": 4\n}",
+    "parsed": {
+      "company": "Globex International",
+      "role": "Product Manager - Growth",
+      "years_experience_required": 4
+    },
+    "cost_usd": 4.5299999999999997e-05,
+    "latency_s": 1.6374465440003405,
+    "input_tokens": 178,
+    "output_tokens": 31
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j04",
+    "raw_response": "{\n  \"company\": \"Initech\",\n  \"role\": \"Lead DevOps Engineer\",\n  \"years_experience_required\": \"6\"\n}",
+    "parsed": {
+      "company": "Initech",
+      "role": "Lead DevOps Engineer",
+      "years_experience_required": "6"
+    },
+    "cost_usd": 4.485e-05,
+    "latency_s": 2.0919446869993408,
+    "input_tokens": 179,
+    "output_tokens": 30
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j05",
+    "raw_response": "{\n  \"company\": \"Hooli\",\n  \"role\": \"Junior Frontend Developer\",\n  \"years_experience_required\": null\n}",
+    "parsed": {
+      "company": "Hooli",
+      "role": "Junior Frontend Developer",
+      "years_experience_required": null
+    },
+    "cost_usd": 4.3799999999999994e-05,
+    "latency_s": 1.6157451449998916,
+    "input_tokens": 176,
+    "output_tokens": 29
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j06",
+    "raw_response": "{\n  \"company\": \"Pied Piper Inc.\",\n  \"role\": \"Senior ML Engineer\",\n  \"years_experience_required\": \"7+\"\n}",
+    "parsed": {
+      "company": "Pied Piper Inc.",
+      "role": "Senior ML Engineer",
+      "years_experience_required": "7+"
+    },
+    "cost_usd": 4.62e-05,
+    "latency_s": 2.0090618939993874,
+    "input_tokens": 180,
+    "output_tokens": 32
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j07",
+    "raw_response": "{\n  \"company\": \"Soylent Industries\",\n  \"role\": \"Engineering Manager\",\n  \"years_experience_required\": \"3\"\n}",
+    "parsed": {
+      "company": "Soylent Industries",
+      "role": "Engineering Manager",
+      "years_experience_required": "3"
+    },
+    "cost_usd": 4.395e-05,
+    "latency_s": 1.7880040150012064,
+    "input_tokens": 177,
+    "output_tokens": 29
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j08",
+    "raw_response": "{\n  \"company\": \"Wonka Confectionery Ltd.\",\n  \"role\": \"Senior UX Researcher\",\n  \"years_experience_required\": 5\n}",
+    "parsed": {
+      "company": "Wonka Confectionery Ltd.",
+      "role": "Senior UX Researcher",
+      "years_experience_required": 5
+    },
+    "cost_usd": 4.6049999999999994e-05,
+    "latency_s": 3.500588109000091,
+    "input_tokens": 171,
+    "output_tokens": 34
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j09",
+    "raw_response": "{\n  \"company\": \"Stark Industries\",\n  \"role\": \"Cybersecurity Analyst\",\n  \"years_experience_required\": \"3-5\"\n}",
+    "parsed": {
+      "company": "Stark Industries",
+      "role": "Cybersecurity Analyst",
+      "years_experience_required": "3-5"
+    },
+    "cost_usd": 4.56e-05,
+    "latency_s": 2.129183844999716,
+    "input_tokens": 176,
+    "output_tokens": 32
+  },
+  {
+    "strategy": "cot",
+    "snippet_id": "j10",
+    "raw_response": "{\n  \"company\": \"Cyberdyne Systems\",\n  \"role\": \"AI/ML Research Scientist\",\n  \"years_experience_required\": null\n}",
+    "parsed": {
+      "company": "Cyberdyne Systems",
+      "role": "AI/ML Research Scientist",
+      "years_experience_required": null
+    },
+    "cost_usd": 4.6649999999999996e-05,
+    "latency_s": 1.6874664110000595,
+    "input_tokens": 183,
+    "output_tokens": 32
+  }
+]
