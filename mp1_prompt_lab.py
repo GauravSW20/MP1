@@ -280,49 +280,6 @@ def parse_response(text: str) -> dict | None:
 
 
 # ------------------------------------
-# STEP 3: Test first OpenAI API call
-# ------------------------------------
-
-async def test_one_call():
-    """
-    Send one job description to OpenAI
-    using the zero-shot prompting strategy.
-    """
-
-    # Select job j01
-    snippet_text = snippets[0]["snippet"]
-
-    # Generate the zero-shot prompt
-    messages = prompt_zero_shot(snippet_text)
-
-    # Send the request to OpenAI
-    response = await client.chat.completions.create(
-        model=MODEL,
-        temperature=TEMPERATURE,
-        messages=messages
-    )
-
-    # Extract the model's response
-    answer = response.choices[0].message.content
-
-    print("\nFIRST OPENAI RESPONSE:")
-    print(answer)
-
-    # Convert the response into a Python dictionary
-    parsed = parse_response(answer)
-
-    print("\nPARSED RESPONSE:")
-    print(parsed)
-
-    print("\nPARSE SUCCESS:")
-    print(parsed is not None)
-
-    # Display token usage
-    print("\nTOKEN USAGE:")
-    print("Input tokens:", response.usage.prompt_tokens)
-    print("Output tokens:", response.usage.completion_tokens)
-
-# ------------------------------------
 # STEP 3: Run one strategy on one job
 # ------------------------------------
 
