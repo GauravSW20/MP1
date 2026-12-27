@@ -430,6 +430,25 @@ def normalise_experience(value):
             return int(numbers[0])
 
     return value
+
+# ------------------------------------
+# Normalise text for fair comparison
+# ------------------------------------
+
+def normalise_text(value):
+    """
+    Normalise text before comparing extracted values.
+
+    - Remove surrounding whitespace
+    - Convert to lowercase
+    - Remove insignificant trailing punctuation
+    """
+
+    if not isinstance(value, str):
+        return value
+
+    return value.strip().lower().rstrip(".,;:")
+    
 # ------------------------------------
 # STEP 4: Score extraction accuracy
 # ------------------------------------
@@ -462,12 +481,10 @@ def score_accuracy(extracted: dict | None, gold: dict) -> int:
         predicted = extracted[field]
         expected = gold[field]
 
-        # Normalise text values
-        if isinstance(predicted, str):
-            predicted = predicted.strip().lower()
-
-        if isinstance(expected, str):
-            expected = expected.strip().lower()
+         # Normalise company and role text
+        if field in ["company", "role"]:
+            predicted = normalise_text(predicted)
+            expected = normalise_text(expected)
 
         # Normalise experience values before comparison
         if field == "years_experience_required":
@@ -586,19 +603,25 @@ async def score_all(results: list[dict]) -> list[dict]:
         scored.append(scored_result)
 
     return scored
+
 # ------------------------------------
-# STEP 5: Build the comparison table
+# STEP 5: Build strategy comparison
 # ------------------------------------
 
-def build_comparison(scored: list[dict]) -> pd.DataFrame:
+def build_comparison(
+    scored: list[dict],
+    evaluation_type: str = "original"
+) -> pd.DataFrame:
     """
-    Compare all four prompting strategies.
+    Compare prompting strategies using scored results.
+
+    evaluation_type identifies the scoring method.
     """
 
-    # Convert scored results into a Pandas DataFrame
+    # Convert results into a Pandas table
     df = pd.DataFrame(scored)
 
-    # Group results by prompting strategy
+    # Calculate metrics for each strategy
     summary = df.groupby("strategy").agg({
         "accuracy": "mean",
         "parse_success": "mean",
@@ -607,7 +630,7 @@ def build_comparison(scored: list[dict]) -> pd.DataFrame:
         "latency_s": "median"
     })
 
-    # Rename columns for readability
+    # Rename columns
     summary.columns = [
         "Accuracy (mean of 3)",
         "Parse rate",
@@ -615,6 +638,9 @@ def build_comparison(scored: list[dict]) -> pd.DataFrame:
         "Extraction cost ($)",
         "Latency p50 (s)"
     ]
+
+    # Identify the evaluation method
+    summary.insert(0, "Evaluation type", evaluation_type)
 
     return summary
 # ------------------------------------
@@ -662,13 +688,46 @@ if __name__ == "__main__":
 
     print(f"\nTotal scored results: {len(scored)}")
 
-        # Build the comparison table
-    summary = build_comparison(scored)
+    # Build the comparison table
+    # ------------------------------------
+    # Compare original and normalised results
+    # ------------------------------------
 
+    normalised_file = base_dir / "mp1_scored_normalised.json"
+
+    # Load the normalised results
+    normalised = json.loads(
+        normalised_file.read_text(encoding="utf-8")
+    )
+
+    # Build both comparison tables
+    original_summary = build_comparison(
+        scored,
+        evaluation_type="original"
+    )
+
+    normalised_summary = build_comparison(
+        normalised,
+        evaluation_type="normalised"
+    )
+
+    # Combine the tables
+    combined_summary = pd.concat([
+        original_summary,
+        normalised_summary
+    ])
+
+    # Display results
     print("\nMP1 STRATEGY COMPARISON:")
-    print(summary.to_string(float_format=lambda x: f"{x:.6f}"))
+    print(
+        combined_summary.to_string(
+            float_format=lambda x: f"{x:.6f}"
+        )
+    )
 
-    # Save comparison as CSV
-    summary.to_csv(base_dir / "mp1_comparison.csv")
+    # Save comparison
+    combined_summary.to_csv(
+        base_dir / "mp1_comparison.csv"
+    )
 
     print("\nComparison saved to mp1_comparison.csv")
