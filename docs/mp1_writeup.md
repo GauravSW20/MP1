@@ -1,6 +1,6 @@
 # MP1 Prompt Lab: One-page Reflection
 
-**Gaurav Wadaskar**
+**Author:** Gaurav Wadaskar
 
 ## 1. Which strategy won, and on what dimension?
 

@@ -1,7 +1,6 @@
 # ADR-0002: Prompt Strategy Choice for MP1
 
 - **Author:** Gaurav Wadaskar
-- **Status:** Accepted as MP1 baseline decision; capstone applicability remains unverified
 - **Scope:** Structured job-advertisement extraction, not production RAG
 
 ## Context
