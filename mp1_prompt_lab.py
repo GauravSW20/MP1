@@ -438,7 +438,7 @@ def score_accuracy(extracted: dict | None, gold: dict) -> int:
         predicted = extracted[field]
         expected = gold[field]
 
-         # Normalise company and role text
+        # Normalise company and role text
         if field in ["company", "role"]:
             predicted = normalise_text(predicted)
             expected = normalise_text(expected)
@@ -611,8 +611,11 @@ if __name__ == "__main__":
 
     base_dir = Path(__file__).resolve().parent
 
-    results_file = base_dir / "mp1_results.json"
-    scored_file = base_dir / "mp1_scored.json"
+    # Folder containing experiment results
+    output_dir = base_dir / "output"
+
+    results_file = output_dir / "mp1_results.json"
+    scored_file = output_dir / "mp1_scored.json"
 
     # Load saved extraction results
     results = json.loads(
@@ -621,27 +624,20 @@ if __name__ == "__main__":
 
     print(f"\nLoaded {len(results)} extraction results.")
 
-    # Load previously scored results if available
-    if scored_file.exists():
+    # Load saved evaluation results only
+    # Prevent automatic paid API calls
 
-        print("\nLoading previously scored results...")
-
-        scored = json.loads(
-            scored_file.read_text(encoding="utf-8")
+    if not scored_file.exists():
+        raise FileNotFoundError(
+            "mp1_scored.json is missing. "
+            "Restore the saved evaluation results."
         )
 
-    else:
+    print("\nLoading previously scored results...")
 
-        print("\nRunning LLM judge evaluation...")
-
-        scored = asyncio.run(score_all(results))
-
-        scored_file.write_text(
-            json.dumps(scored, indent=2),
-            encoding="utf-8"
-        )
-
-        print("\nScored results saved successfully.")
+    scored = json.loads(
+        scored_file.read_text(encoding="utf-8")
+    )
 
     print(f"\nTotal scored results: {len(scored)}")
 
@@ -650,7 +646,7 @@ if __name__ == "__main__":
     # Compare original and normalised results
     # ------------------------------------
 
-    normalised_file = base_dir / "mp1_scored_normalised.json"
+    normalised_file = output_dir / "mp1_scored_normalised.json"
 
     # Load the normalised results
     normalised = json.loads(
@@ -684,7 +680,7 @@ if __name__ == "__main__":
 
     # Save comparison
     combined_summary.to_csv(
-        base_dir / "mp1_comparison.csv"
+        output_dir / "mp1_comparison.csv"
     )
 
     print("\nComparison saved to mp1_comparison.csv")
